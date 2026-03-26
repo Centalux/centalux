@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CENTALUX - THẤU CẢM | The Sacred Digital Sanctuary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Outfit:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-container-highest": "#353534",
+                "on-tertiary-container": "#69301e",
+                "on-surface": "#e5e2e1",
+                "tertiary-fixed-dim": "#ffb59e",
+                "on-tertiary": "#54200f",
+                "on-secondary-container": "#8bc5f4",
+                "primary-fixed-dim": "#ffb0c9",
+                "on-primary-fixed": "#3e001e",
+                "inverse-on-surface": "#313030",
+                "on-surface-variant": "#d8c1c6",
+                "error-container": "#93000a",
+                "outline-variant": "#534247",
+                "background": "#131313",
+                "inverse-surface": "#e5e2e1",
+                "inverse-primary": "#964261",
+                "surface-container": "#201f1f",
+                "tertiary-container": "#ea9980",
+                "surface-variant": "#353534",
+                "secondary-fixed-dim": "#93cdfc",
+                "surface-container-lowest": "#0e0e0e",
+                "on-secondary-fixed-variant": "#004b71",
+                "surface-bright": "#3a3939",
+                "secondary-container": "#00527b",
+                "tertiary-fixed": "#ffdbd0",
+                "surface": "#131313",
+                "error": "#ffb4ab",
+                "on-primary-fixed-variant": "#792b4a",
+                "on-primary": "#5c1333",
+                "on-secondary-fixed": "#001e30",
+                "on-error": "#690005",
+                "primary": "#ffb4cb",
+                "on-background": "#e5e2e1",
+                "surface-container-low": "#1c1b1b",
+                "secondary": "#93cdfc",
+                "outline": "#a08b90",
+                "on-tertiary-fixed": "#390c01",
+                "tertiary": "#ffb8a2",
+                "primary-fixed": "#ffd9e2",
+                "primary-container": "#f48fb1",
+                "on-error-container": "#ffdad6",
+                "on-primary-container": "#722544",
+                "secondary-fixed": "#cbe6ff",
+                "surface-dim": "#131313",
+                "surface-container-high": "#2a2a2a",
+                "on-secondary": "#00344f",
+                "surface-tint": "#ffb0c9",
+                "on-tertiary-fixed-variant": "#713623"
+              },
+              fontFamily: {
+                "headline": ["Noto Serif"],
+                "body": ["Outfit", "sans-serif"],
+                "label": ["Manrope", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .font-serif { font-family: 'Noto Serif', serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(53, 53, 52, 0.3);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 20px rgba(255, 180, 203, 0.2);
+        }
+        .neon-glow-secondary {
+            box-shadow: 0 0 20px rgba(147, 205, 252, 0.2);
+        }
+    </style>
+    <!-- Chatbot Styles and Libs -->
+    <link rel="stylesheet" href="chatbot.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary/30 selection:text-primary">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/40 dark:bg-[#131313]/40 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto relative">
+<div class="text-2xl font-serif font-bold text-[#ffb4cb] tracking-tighter">CENTALUX</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-[#e5e2e1]/70 font-label font-medium hover:text-[#ffb4cb] transition-colors hover:scale-105 transition-all duration-300" href="#activities">Activities</a>
+<a class="text-[#e5e2e1]/70 font-label font-medium hover:text-[#ffb4cb] transition-colors hover:scale-105 transition-all duration-300" href="#benefits">Benefits</a>
+<a class="text-[#e5e2e1]/70 font-label font-medium hover:text-[#ffb4cb] transition-colors hover:scale-105 transition-all duration-300" href="#founders">Founders</a>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed px-6 py-2.5 rounded-full font-bold tracking-tight hover:scale-105 active:scale-95 transition-all duration-300 neon-glow-primary">
+                Connect Now
+            </button>
+<div class="bg-gradient-to-r from-transparent via-[#534247]/20 to-transparent h-[1px] w-full absolute bottom-0 left-0"></div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="CENTALUX Hero Background" class="w-full h-full object-cover opacity-40 mix-blend-screen" data-alt="Soft ethereal light forming a central heart-shaped glow with silhouetted figures holding hands in a circle against a dark warm background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHa35P8ex8fEMKIJpNI3JvZf6d2dZP8ax2Za2T0ASQxVcDaW2iuRBagwyiMPwsdK-S2YF6SDtWJqaPPG4ufTT3hJWcqYuA2LbZ3VQ9oK-GOk0xzzo4mvaLmiPUuS7enDOnOdQWcSBwTD7-BLuixbSO7ofWNNN5cKYwFEy1i8Vyx9dYA5mH5eLYxWpKvU9MDP_3A4iU0gKQ8Um33doVfsxge8_ikQCFgqiVQdYaoIiuqKqRmeSSuZLHy58Y3A4LquMdprfnIIaWbhC9"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface via-transparent to-surface"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px]"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-6 md:px-8 w-full">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<div class="lg:col-span-9 xl:col-span-8">
+<h1 class="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-on-surface leading-[1.1] md:leading-[1.15] tracking-tight mb-8">
+                    CENTALUX – <span class="italic font-normal text-primary">Nơi Kết Nối Trí Tuệ &amp; Trái Tim,</span> Khơi Nguồn Thấu Cảm
+                </h1>
+<p class="font-body text-lg md:text-xl lg:text-2xl text-on-surface-variant/85 max-w-2xl mb-12 leading-relaxed">
+                    Khám phá cộng đồng chia sẻ tri thức, chữa lành và lan tỏa sự đồng cảm để cùng nhau phát triển.
+                </p>
+<div class="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6">
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed px-8 py-4 rounded-full font-bold text-lg hover:scale-105 active:scale-95 transition-all duration-300 neon-glow-primary">
+                        Tham gia cộng đồng ngay
+                    </button>
+<button class="border border-outline-variant/30 text-primary px-8 py-4 rounded-full font-bold text-lg hover:bg-primary/5 active:scale-95 transition-all duration-300">
+                        Tìm hiểu thêm
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- About Section -->
+<section class="py-24 bg-surface-container-low relative">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-20">
+<div class="space-y-8">
+<div class="inline-flex items-center gap-2 text-tertiary-container uppercase tracking-[0.2em] font-bold text-sm">
+<span class="w-8 h-[1px] bg-tertiary-container"></span>
+                    Sứ mệnh của chúng tôi
+                </div>
+<h2 class="font-headline text-4xl md:text-5xl font-bold leading-tight">Xây dựng cộng đồng thấu hiểu và cùng lớn mạnh</h2>
+<p class="font-body text-lg text-on-surface-variant leading-relaxed">
+                    Tại CENTALUX, chúng tôi tin rằng sức mạnh của con người nằm ở khả năng kết nối sâu sắc. Chúng tôi tạo ra một môi trường nơi tri thức không chỉ được truyền tải, mà còn được cảm thụ bằng cả trái tim.
+                </p>
+</div>
+<div class="glass-card p-12 rounded-3xl border-t-[0.5px] border-primary-fixed-dim/20 relative overflow-hidden group">
+<div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-secondary/10 rounded-full blur-[80px] group-hover:bg-secondary/20 transition-all duration-500"></div>
+<div class="relative z-10 space-y-6">
+<div class="inline-flex items-center gap-2 text-secondary-fixed-dim uppercase tracking-[0.2em] font-bold text-sm mb-4">
+<span class="w-8 h-[1px] bg-secondary-fixed-dim"></span>
+                        Tầm nhìn
+                    </div>
+<h3 class="font-headline text-3xl font-bold text-secondary-fixed-dim leading-snug">Không gian an toàn cho những giá trị tích cực</h3>
+<p class="font-body text-lg text-on-surface-variant leading-relaxed">
+                        Trở thành thánh đường kỹ thuật số cho tâm hồn, nơi sự chữa lành diễn ra tự nhiên và mỗi cá nhân đều tìm thấy ánh sáng để lan tỏa những giá trị nhân văn ra xã hội.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Core Activities (Bento-style Grid) -->
+<section class="py-24 bg-surface" id="activities">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-16 space-y-4">
+<h2 class="font-headline text-4xl md:text-5xl font-bold">Hoạt Động Cốt Lõi</h2>
+<p class="text-on-surface-variant/70 font-body text-lg leading-relaxed">Hành trình trải nghiệm và khám phá bản thân qua từng hoạt động</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="glass-card p-8 rounded-3xl border-t-[0.5px] border-primary-fixed-dim/20 hover:scale-[1.02] transition-transform duration-500 flex flex-col justify-between group">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl">menu_book</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4">Chia sẻ tri thức</h3>
+<p class="text-on-surface-variant/80 font-body leading-relaxed">Những buổi workshop chuyên sâu về tâm lý, tư duy và kỹ năng sống từ các chuyên gia hàng đầu.</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-card p-8 rounded-3xl border-t-[0.5px] border-secondary-fixed-dim/20 hover:scale-[1.02] transition-transform duration-500 flex flex-col justify-between group">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center mb-8 group-hover:bg-secondary/20 transition-colors">
+<span class="material-symbols-outlined text-secondary text-3xl">auto_awesome</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4">Chữa lành</h3>
+<p class="text-on-surface-variant/80 font-body leading-relaxed">Không gian tĩnh lặng để kết nối lại với chính mình, xoa dịu những tổn thương và tìm thấy sự bình an nội tại.</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-card p-8 rounded-3xl border-t-[0.5px] border-tertiary-fixed-dim/20 hover:scale-[1.02] transition-transform duration-500 flex flex-col justify-between group">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-tertiary/10 flex items-center justify-center mb-8 group-hover:bg-tertiary/20 transition-colors">
+<span class="material-symbols-outlined text-tertiary text-3xl">favorite</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4">Lan tỏa đồng cảm</h3>
+<p class="text-on-surface-variant/80 font-body leading-relaxed">Kết nối những tâm hồn đồng điệu, tạo nên mạng lưới hỗ trợ tinh thần vững chắc và ấm áp.</p>
+</div>
+</div>
+</div>
+<div class="mt-16 text-center">
+<button class="inline-flex items-center gap-3 text-primary font-bold text-lg group">
+                    Xem lịch hoạt động 
+                    <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Benefits Section -->
+<section class="py-24 bg-surface-container-lowest relative overflow-hidden" id="benefits">
+<div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-primary/5 to-transparent"></div>
+<div class="max-w-7xl mx-auto px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="relative">
+<div class="absolute -inset-10 bg-primary/20 blur-[100px] rounded-full"></div>
+<img alt="Cộng đồng Centalux" class="rounded-3xl relative z-10 shadow-2xl grayscale hover:grayscale-0 transition-all duration-1000 border border-outline-variant/20" data-alt="People sitting in a modern high-end studio space engaged in empathetic conversation with soft atmospheric lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOIwoYrw4QQVHzhQIltKgU3Y8wItLxXpowfWpZZSJDprkITpeWLsDo8q2NnlaM4HjiisPCn20qgD54ZjnOPZ1xAf7JUAATRKawXwHGpPV-x03oVbYhRVunHM7lP0FhL71crIiJqkOlpHVzwjjV2oeANkPPmDGTEkKVfMhxUKg3cpuk5sj5fxn7NZ30RX0QSZsCd3o0EkZJAgak8I982pzlhTldA76fGeTiO3Na7u8EPL4yPBjZAMBTZ7fCv_9PcXNilpUYvaxScq8K"/>
+</div>
+<div class="space-y-12">
+<h2 class="font-headline text-4xl md:text-5xl font-bold leading-tight">Quyền lợi khi đồng hành cùng Centalux</h2>
+<ul class="space-y-8">
+<li class="flex items-start gap-6 group">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-1">
+<span class="material-symbols-outlined text-primary text-xl">hearing</span>
+</div>
+<div>
+<h4 class="font-bold text-xl mb-1 group-hover:text-primary transition-colors">Được lắng nghe</h4>
+<p class="text-on-surface-variant/70 font-body leading-relaxed">Một môi trường không phán xét, nơi tiếng nói của bạn luôn được trân trọng.</p>
+</div>
+</li>
+<li class="flex items-start gap-6 group">
+<div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center shrink-0 mt-1">
+<span class="material-symbols-outlined text-secondary text-xl">psychology</span>
+</div>
+<div>
+<h4 class="font-bold text-xl mb-1 group-hover:text-secondary transition-colors">Được hỗ trợ</h4>
+<p class="text-on-surface-variant/70 font-body leading-relaxed">Nhận được sự đồng hành từ cộng đồng và các cố vấn tâm hồn giàu kinh nghiệm.</p>
+</div>
+</li>
+<li class="flex items-start gap-6 group">
+<div class="w-10 h-10 rounded-full bg-tertiary/20 flex items-center justify-center shrink-0 mt-1">
+<span class="material-symbols-outlined text-tertiary text-xl">trending_up</span>
+</div>
+<div>
+<h4 class="font-bold text-xl mb-1 group-hover:text-tertiary transition-colors">Phát triển bản thân</h4>
+<p class="text-on-surface-variant/70 font-body leading-relaxed">Khai mở tiềm năng thông qua các khóa học và trải nghiệm thực tế.</p>
+</div>
+</li>
+<li class="flex items-start gap-6 group">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-1">
+<span class="material-symbols-outlined text-primary text-xl">group_add</span>
+</div>
+<div>
+<h4 class="font-bold text-xl mb-1 group-hover:text-primary transition-colors">Mở rộng quan hệ</h4>
+<p class="text-on-surface-variant/70 font-body leading-relaxed">Kết nối với những người bạn tích cực và những cộng sự tiềm năng.</p>
+</div>
+</li>
+<li class="flex items-start gap-6 group">
+<div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center shrink-0 mt-1">
+<span class="material-symbols-outlined text-secondary text-xl">volunteer_activism</span>
+</div>
+<div>
+<h4 class="font-bold text-xl mb-1 group-hover:text-secondary transition-colors">Lan tỏa giá trị</h4>
+<p class="text-on-surface-variant/70 font-body leading-relaxed">Cùng chúng tôi tạo ra những tác động tích cực thực sự cho xã hội.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-24 bg-surface overflow-hidden relative">
+<div class="max-w-7xl mx-auto px-8 relative z-10">
+<h2 class="font-headline text-4xl text-center mb-16 font-bold italic tracking-tight">Cảm nhận từ những người bạn đồng hành</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="glass-card p-10 rounded-3xl relative border border-outline-variant/10">
+<span class="material-symbols-outlined text-6xl text-primary/20 absolute top-8 right-8">format_quote</span>
+<p class="font-body text-xl italic text-on-surface mb-8 leading-relaxed">
+                        "Centalux không chỉ là một cộng đồng, đó là nơi tôi tìm thấy lại chính mình sau những bão giông. Sự thấu cảm ở đây thật sự có sức mạnh chữa lành kỳ diệu."
+                    </p>
+<div class="flex items-center gap-4">
+<img alt="Ms. Lan Avatar" class="w-14 h-14 rounded-full object-cover border-2 border-primary" data-alt="Close up portrait of a calm smiling woman with soft lighting and professional dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4q-h42cOWRwmZb53M2kuozDdPMkxkanzw6Yq7hLeL9jO2g1NXbPxNl5PmQ84pg-4zaJWnPywgh062FKkrM2RdyBlSsjE5BVveBx6OzLQUKmugeQKGtFykjkXaKWlh2q81KeMcojl1eXQ16KO-ZdTBmwDLOlKBcJP_N_QX9k_bK7t_GiplMP_w01PVV5Utk_HzujaeCKdg6IhjC-8pxeMn59dUadrK-yswDKrQgAwm34uwZrVupUaY6nw8oCzp4zSnh3gC0iV0-wAL"/>
+<div>
+<div class="font-bold text-lg">Ms. Lan</div>
+<div class="text-on-surface-variant/60 text-sm">Thành viên từ 2023</div>
+</div>
+</div>
+</div>
+<div class="glass-card p-10 rounded-3xl relative border border-outline-variant/10">
+<span class="material-symbols-outlined text-6xl text-secondary/20 absolute top-8 right-8">format_quote</span>
+<p class="font-body text-xl italic text-on-surface mb-8 leading-relaxed">
+                        "Workshop tri thức tại đây được tổ chức rất chuyên nghiệp và sâu sắc. Tôi đã học được cách lắng nghe không chỉ người khác mà còn là lắng nghe tâm hồn mình."
+                    </p>
+<div class="flex items-center gap-4">
+<img alt="Mr. Tuan Avatar" class="w-14 h-14 rounded-full object-cover border-2 border-secondary" data-alt="Portrait of a friendly looking man in a dark knit sweater with warm moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChrykbspgl29C08BfoCpjXaJ8VIm7qCPBn8luxQXyAswsAhGFYKKToZiy4bspKBJmvxDXSSAJ3CEN0re1HoXoKjMDGyQbZr9Qs3GYavCTLSiyGW8xD07CUItpCVa7EL5SrthZiBQT-Nr1f3mzW_55pAAhkJlhkEmaFFcxN6b04j16PC8bAsjHPbiH8opn2ASnFeB1GiSEKQV_i8zOorgxJGTpz2RZ3EpgfckWbqYNWyV5wJuzGGJevmKK5gDGgpEiQJFM92IfWppxB"/>
+<div>
+<div class="font-bold text-lg">Mr. Tuan</div>
+<div class="text-on-surface-variant/60 text-sm">Thành viên từ 2022</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Founders Section -->
+<section class="py-24 bg-surface-container-low" id="founders">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-20 space-y-4">
+<div class="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-bold text-xs tracking-widest uppercase">The Visionaries</div>
+<h2 class="font-headline text-4xl md:text-5xl font-bold italic">Những người sáng lập</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 max-w-4xl mx-auto">
+<div class="text-center group">
+<div class="relative inline-block mb-8">
+<div class="absolute -inset-4 bg-primary/20 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<img alt="Founder 1" class="w-56 h-56 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 border-4 border-surface relative z-10" data-alt="Artistic portrait of a visionary female leader with thoughtful expression and cinematic warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc3BWyc2vt-g3GwjpF_H9WuIet3CkrxSm3htyo9q6bys33q71O1WXOh_HJSeNxhK86yv9uG1hgZk_U7kiU7TuECwSN2kmJIw5uG-CpfgNjmQiAwQFU01CqW_TUoEcfcaOqIyzH5k2ZbEcyOXfIzANRzQL-yYZ5fq4-Cb6vw5HBLAaKr2vPRCsKKEH0bzbdscPSzyKt49_XHKwWW5h0T9-WVZ06XOdvQ_4Vuyh7lcbbDjzIo4iW13nXGlhoAR5-ReY4-mccKOg42xS4"/>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-2">Lâm Anh</h3>
+<p class="text-primary font-semibold mb-4 tracking-wider">FOUNDER &amp; CEO</p>
+<p class="text-on-surface-variant/70 font-body px-8 leading-relaxed">Với hơn 10 năm kinh nghiệm trong giáo dục và tâm lý, cô khát khao tạo ra một không gian thấu cảm thực thụ.</p>
+</div>
+<div class="text-center group">
+<div class="relative inline-block mb-8">
+<div class="absolute -inset-4 bg-secondary/20 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<img alt="Founder 2" class="w-56 h-56 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 border-4 border-surface relative z-10" data-alt="Artistic portrait of a calm male spiritual guide with deep empathetic eyes in soft moody shadow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwIp-_oDrEHH33ZKZUDFOM8Q7l-1WVmgPiNQHtf878OZuR5ngBF0RGQM33tWh4mH5ll6RsUUfMe8dgW8qWudbeK4EQl0sq8KE_t6D9jt6Sa4sN6P4dC0Vdy_cxmSn3kWbqtn6R--jijkql1JvemXKgqgqCEBeZSIgx4YWoLC1jEtZtG7p9QS8Sj2udJ9T4Rx3e4Y_-schSIxocCgTyjZsQnPo_dCOjF8IrOquK3Ir7_wDqm__k7V2K6GrNu7oVcaXRchRnZd491tQ6"/>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-2">Minh Triết</h3>
+<p class="text-secondary font-semibold mb-4 tracking-wider">CO-FOUNDER</p>
+<p class="text-on-surface-variant/70 font-body px-8 leading-relaxed">Chuyên gia về thiền định và chữa lành bằng năng lượng, người truyền cảm hứng về lối sống tỉnh thức.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-32 relative overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Final CTA Background" class="w-full h-full object-cover opacity-20" data-alt="Abstract deep dark background with flowing primary pink and secondary blue neon light trails and soft bokeh" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIexqE_Nr4YAE9MYUownF_e9JrzF_UzfKbgFHgBPOLXOm6-Hgz4I-SszVWImnyX1qxfDjnERyYFQxAtD6ZJ97H54YA_7GPc_QN-aciU9SJxWSz3MgdYHfuZ1KcQh_vPje2b01oYeo8VHGktUmtvO4UhrRQGTNUUFsftrvTgbWkmP3DJ-sBJUFRnW1tUb_XUiQSJD_d7kWxOjyQDXk9FKhzBkTVcfh_zkEMPd-IveSzN3TOzQj0lWicUkUw760f6_gI43VuuoCJL59N"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface/80 to-surface"></div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto px-8 text-center space-y-12">
+<h2 class="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight italic">Bắt Đầu Hành Trình Của Bạn Ngay Hôm Nay!</h2>
+<p class="text-xl text-on-surface-variant leading-relaxed max-w-2xl mx-auto font-body">
+                Gia nhập CENTALUX để cùng chúng tôi kiến tạo một thế giới thấu hiểu và yêu thương hơn. Mỗi bước chân nhỏ bé của bạn đều góp phần lan tỏa ánh sáng.
+            </p>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed px-12 py-5 rounded-full font-bold text-xl hover:scale-105 active:scale-95 transition-all duration-300 neon-glow-primary shadow-2xl">
+                Tham gia cộng đồng ngay
+            </button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-[#0e0e0e] dark:bg-[#0e0e0e] w-full py-12 px-8 border-t border-[#534247]/15">
+<div class="flex flex-col md:flex-row justify-between items-center gap-12 max-w-7xl mx-auto">
+<div class="space-y-4 text-center md:text-left">
+<div class="font-serif text-2xl text-[#ffb4cb] font-bold">CENTALUX</div>
+<p class="font-body text-sm tracking-wide text-[#e5e2e1]/50 max-w-xs leading-relaxed">
+                    Kiến tạo cộng đồng thấu hiểu, chữa lành và lan tỏa những giá trị tâm hồn sâu sắc nhất.
+                </p>
+<div class="flex items-center gap-4 justify-center md:justify-start">
+<span class="material-symbols-outlined text-[#ffb4cb]/50 hover:text-[#ffb4cb] cursor-pointer transition-colors">alternate_email</span>
+<span class="material-symbols-outlined text-[#ffb4cb]/50 hover:text-[#ffb4cb] cursor-pointer transition-colors">public</span>
+<span class="material-symbols-outlined text-[#ffb4cb]/50 hover:text-[#ffb4cb] cursor-pointer transition-colors">call</span>
+</div>
+</div>
+<div class="flex flex-wrap justify-center gap-8 md:gap-16">
+<div class="flex flex-col gap-3 text-center md:text-left">
+<span class="font-bold text-on-surface text-sm uppercase tracking-widest mb-2 font-label">Explore</span>
+<a class="text-[#e5e2e1]/50 hover:text-[#93cdfc] transition-colors text-sm font-body" href="#">Privacy Policy</a>
+<a class="text-[#e5e2e1]/50 hover:text-[#93cdfc] transition-colors text-sm font-body" href="#">Terms of Service</a>
+<a class="text-[#e5e2e1]/50 hover:text-[#93cdfc] transition-colors text-sm font-body" href="#">Spiritual Guidance</a>
+</div>
+<div class="flex flex-col gap-3 text-center md:text-left">
+<span class="font-bold text-on-surface text-sm uppercase tracking-widest mb-2 font-label">Connect</span>
+<span class="text-[#e5e2e1]/50 text-sm font-body">Centalux@gmail.com</span>
+<span class="text-[#e5e2e1]/50 text-sm font-body">0839998300</span>
+<span class="text-[#e5e2e1]/50 text-sm font-body">+84 123 456 789</span>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto pt-12 mt-12 border-t border-outline-variant/5 text-center">
+            <p class="font-label text-xs tracking-widest text-[#e5e2e1]/30">
+                © 2024 CENTALUX - THẤU CẢM. The Sacred Digital Sanctuary.
+            </p>
+</div>
+</footer>
+
+<!-- AI Chatbot Components -->
+<div class="chatbot-toggle" id="chatbot-toggle">
+    <span class="material-symbols-outlined text-3xl">chat_bubble</span>
+</div>
+
+<div class="chatbot-window" id="chatbot-window">
+    <div class="chatbot-header">
+        <div class="chatbot-title-container">
+            <div class="online-dot"></div>
+            <span class="chatbot-name">CENTALUX ADMIN</span>
+        </div>
+        <div class="chatbot-actions">
+            <button class="action-btn action-refresh" id="chatbot-refresh" title="Làm mới hội thoại">
+                <span class="material-symbols-outlined">refresh</span>
+            </button>
+            <button class="action-btn" id="chatbot-close" title="Đóng">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+    </div>
+    
+    <div class="chatbot-messages" id="chatbot-messages"></div>
+    
+    <div class="chatbot-input-area">
+        <input type="text" id="chatbot-input" class="chatbot-input" placeholder="Nhập tin nhắn..." autocomplete="off">
+        <button id="chatbot-send" class="chatbot-send" title="Gửi (Enter)">
+            <span class="material-symbols-outlined">send</span>
+        </button>
+    </div>
+</div>
+
+<script src="chatbot.js"></script>
+
+</body></html>
