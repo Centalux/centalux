@@ -1,6 +1,6 @@
 // chatbot.js
 
-const API_KEY = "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";
+const API_KEY = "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";
 const BASE_URL = "https://openrouter.ai/api/v1/chat/completions";
 const MODEL = "z-ai/glm-4.5-air:free";
 
