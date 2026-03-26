@@ -1,8 +1,14 @@
-// chatbot.js
+import OpenAI from "https://cdn.jsdelivr.net/npm/openai@4.28.0/+esm";
 
-const API_KEY = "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";
-const BASE_URL = "https://openrouter.ai/api/v1/chat/completions";
-const MODEL = "z-ai/glm-4.5-air:free";
+const API_KEY = "sk-4bd27113b7dc78d1-lh6jld-f4f9c69f";
+const BASE_URL = "https://9router.vuhai.io.vn/v1";
+const MODEL = "ces-chatbot-gpt-5.4";
+
+const openai = new OpenAI({
+    apiKey: API_KEY,
+    baseURL: BASE_URL,
+    dangerouslyAllowBrowser: true
+});
 
 let systemPrompt = "";
 let messageHistory = [];
@@ -18,7 +24,7 @@ const chatbotMessages = document.getElementById("chatbot-messages");
 const chatbotInput = document.getElementById("chatbot-input");
 const chatbotSend = document.getElementById("chatbot-send");
 
-// Prevent marked from sanitizing completely to preserve bold/italic/lists, but basic xss is handled by DOM
+// Setup marked.js
 marked.setOptions({
     gfm: true,
     breaks: true
@@ -69,7 +75,7 @@ chatbotClose.addEventListener("click", () => {
     chatbotWindow.classList.remove("active");
     setTimeout(() => {
         chatbotToggle.classList.remove("open");
-    }, 300); // Wait for transition
+    }, 300);
 });
 
 // Auto-scroll
@@ -77,17 +83,15 @@ function scrollToBottom() {
     chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
 }
 
-// Render message to DOM
+// Render message
 function appendMessage(role, text) {
     const msgDiv = document.createElement("div");
     msgDiv.classList.add("chat-msg", role);
     
     if (role === "ai" || role === "system") {
         msgDiv.classList.add("chat-markdown");
-        // Render markdown for AI
         msgDiv.innerHTML = marked.parse(text);
     } else {
-        // Plain text for User
         msgDiv.textContent = text;
     }
     
@@ -95,7 +99,7 @@ function appendMessage(role, text) {
     scrollToBottom();
 }
 
-// Typing Indicator Manager
+// Typing Indicator
 let typingIndicator = null;
 function showTyping() {
     if (typingIndicator) return;
@@ -113,16 +117,11 @@ function hideTyping() {
     }
 }
 
-// Handle Refresh
+// Refresh logic
 chatbotRefresh.addEventListener("click", () => {
     if (chatbotRefresh.classList.contains("spinning")) return;
-    
     chatbotRefresh.classList.add("spinning");
     
-    // Clear dom
-    chatbotMessages.innerHTML = "";
-    
-    // Restart logic
     resetChat();
     
     setTimeout(() => {
@@ -136,59 +135,40 @@ function resetChat() {
     ];
     chatbotMessages.innerHTML = "";
     appendMessage("ai", INITIAL_GREETING);
-    // add greeting to history so AI context is consistent
     messageHistory.push({ role: "assistant", content: INITIAL_GREETING });
 }
 
-// Send Message
+// Send Message using OpenAI SDK
 async function sendMessage() {
     const text = chatbotInput.value.trim();
     if (!text) return;
     
-    // UI Update
     appendMessage("user", text);
     chatbotInput.value = "";
     chatbotInput.focus();
     chatbotSend.disabled = true;
     
-    // History
     messageHistory.push({ role: "user", content: text });
-    
     showTyping();
     
     try {
-        const response = await fetch(BASE_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${API_KEY}`,
-                "HTTP-Referer": window.location.href, // OpenRouter requirement
-                "X-Title": "Centalux Landing Page" // OpenRouter requirement
-            },
-            body: JSON.stringify({
-                model: MODEL,
-                messages: messageHistory,
-                temperature: 0.7,
-            })
+        const response = await openai.chat.completions.create({
+            model: MODEL,
+            messages: messageHistory,
+            temperature: 0.7,
         });
         
         hideTyping();
         chatbotSend.disabled = false;
         
-        if (!response.ok) {
-            throw new Error(`API Error: ${response.status}`);
-        }
-        
-        const data = await response.json();
-        const aiMessage = data.choices[0].message.content;
-        
+        const aiMessage = response.choices[0].message.content;
         appendMessage("ai", aiMessage);
         messageHistory.push({ role: "assistant", content: aiMessage });
         
     } catch (error) {
         hideTyping();
         chatbotSend.disabled = false;
-        console.error(error);
+        console.error("OpenAI SDK Error:", error);
         appendMessage("ai", "*Xin lỗi, đã có lỗi kết nối xảy ra. Vui lòng thử lại sau!*");
     }
 }
@@ -202,5 +182,4 @@ chatbotInput.addEventListener("keydown", (e) => {
     }
 });
 
-// Initialize on load
 document.addEventListener("DOMContentLoaded", initChatbot);
